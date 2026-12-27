@@ -29,12 +29,12 @@ body.neon #ly{animation:neon 1.6s ease-in-out infinite alternate}@keyframes neon
 @media(prefers-reduced-motion:reduce){body,#ly{animation:none!important}}
 /* điện thoại: nút xếp lưới 6 cột */
 @media(max-width:600px){
-#bar{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:6px;padding:8px}
-#time{order:-1;text-align:center}#seek{order:-1;grid-column:span 18;width:100%;min-width:0;margin:0}
+#bar{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;padding:8px}
+#time{order:-1;text-align:center}#seek{order:-1;grid-column:span 11;width:100%;min-width:0;margin:0}
 #bar button,#bar label,#bar select{width:100%;min-width:0;height:38px;min-height:0;margin:0;padding:0 2px;font-size:14px;border-radius:12px}
 #bar button,#bar label{display:flex;align-items:center;justify-content:center;font-size:17px}
 #bar #fx{font-size:17px}
-#time{grid-column:span 3}#bar>button,#bar>label{grid-column:span 3}#bar>#file,#bar>label,#bar>#bY,#bar>#bL{order:-2;grid-column:span 7;gap:4px}
+#time,#rest{grid-column:span 2;order:-1;text-align:center;font-size:12px}#bar>button,#bar>label{grid-column:span 3}#bar>#file,#bar>label,#bar>#bY,#bar>#bL{order:-2;grid-column:span 5;gap:4px}
 #name{font-size:calc(17px*var(--ts,1));top:8px;left:12px;right:12px;width:calc(100% - 24px)}
 }
 #dS{width:min(420px,94vw)}.r{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0}.r select,.r input{width:55%;min-width:0}
@@ -47,8 +47,8 @@ body.neon #ly{animation:neon 1.6s ease-in-out infinite alternate}@keyframes neon
 <div id="bar">
 <label class="f ic" title="Chọn nhạc từ máy" aria-label="Chọn nhạc từ máy">🎵 <small>Nhạc</small><input id="file" type="file" multiple hidden></label><button id="bY" class="ic" title="Thêm từ YouTube" aria-label="Thêm từ YouTube">📺 <small>YouTube</small></button><button id="bL" class="ic" title="Lời bài hát" aria-label="Lời bài hát">📝 <small>Lời</small></button>
 
-<button id="play" class="ic" title="Phát / Dừng" aria-label="Phát / Dừng">▶️</button><span id="time">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua">
-<button id="prev" class="ic" title="Câu trước" aria-label="Câu trước">⏮️</button><button id="next" class="ic" title="Câu sau" aria-label="Câu sau">⏭️</button><button id="bI" class="ic" title="Chọn hình" aria-label="Chọn hình">🖼️</button><button id="tap" class="ic" title="Canh nhịp" aria-label="Canh nhịp">⏱️</button><button id="bP" class="ic" title="Danh sách phát" aria-label="Danh sách phát">📃</button><button id="cfg" class="ic" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
+<button id="play" class="ic" title="Phát / Dừng" aria-label="Phát / Dừng">▶️</button><span id="time">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua"><span id="rest">-0:00</span>
+<button id="sp2" class="ic" title="Bài trước" aria-label="Bài trước">⏮️</button><button id="sn2" class="ic" title="Bài sau" aria-label="Bài sau">⏭️</button><button id="prev" class="ic" title="Câu trước" aria-label="Câu trước">⬅️</button><button id="next" class="ic" title="Câu sau" aria-label="Câu sau">➡️</button><button id="bI" class="ic" title="Chọn hình" aria-label="Chọn hình">🖼️</button><button id="tap" class="ic" title="Canh nhịp" aria-label="Canh nhịp">⏱️</button><button id="bP" class="ic" title="Danh sách phát" aria-label="Danh sách phát">📃</button><button id="cfg" class="ic" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
 
 
 
@@ -71,6 +71,9 @@ body.neon #ly{animation:neon 1.6s ease-in-out infinite alternate}@keyframes neon
 <div class="r"><span>Tự tìm lời</span><button id="auto" class="ic" title="Tự tìm lời theo tên bài" aria-label="Tự tìm lời theo tên bài">🔎</button></div>
 <div class="r"><span>Xuất lời</span><button id="dl" class="ic" title="Xuất lời ngay" aria-label="Xuất lời ngay">📤</button></div>
 <div class="r"><span>Toàn màn hình</span><button id="full" class="ic" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button></div>
+<div class="r"><span>Âm lượng</span><input id="vol" type="range" min="0" max="100" step="5" value="100" aria-label="Âm lượng"></div>
+<div class="r"><span>Tốc độ</span><select id="rate" aria-label="Tốc độ"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></div>
+<div class="r"><span>Lệch lời: <b id="offv">0s</b></span><input id="off" type="range" min="-20" max="20" step="0.5" value="0" aria-label="Lệch lời"></div>
 <p><button id="rs">Đặt lại cỡ</button></p>
 <p style="text-align:center"><a href="https://www.facebook.com/datkoii1506" target="_blank" rel="noopener" style="color:#5cc0ff">DarkV</a></p></dialog>
 <dialog id="dP"><button class="x" title="Đóng" aria-label="Đóng" onclick="dP.close()">✖</button><p><b>Danh sách phát</b></p>
@@ -88,7 +91,7 @@ get currentTime(){return ytOn?(has_()&&yp.getCurrentTime()||0):AU.currentTime},s
 get duration(){return ytOn?(has_()&&yp.getDuration()||0):AU.duration},get paused(){return ytOn?ytState!==1&&ytState!==3:AU.paused},
 play(){if(!ytOn)return AU.play();if(has_())yp.playVideo();return Promise.resolve()},pause(){if(!ytOn)AU.pause();else if(has_())yp.pauseVideo()},
 addEventListener:(n,f)=>AU.addEventListener(n,f),
-set onplay(f){AU.onplay=f},set onpause(f){AU.onpause=f},set ontimeupdate(f){AU.ontimeupdate=f},set onloadedmetadata(f){AU.onloadedmetadata=f}};
+set volume(v){AU.volume=v;if(has_())yp.setVolume(v*100)},set rate(v){AU.defaultPlaybackRate=AU.playbackRate=v;if(has_())yp.setPlaybackRate(v)},set onplay(f){AU.onplay=f},set onpause(f){AU.onpause=f},set ontimeupdate(f){AU.ontimeupdate=f},set onloadedmetadata(f){AU.onloadedmetadata=f}};
 let o;const O=document.createElement('canvas');O.width=O.height=300;o=O.getContext('2d',{willReadFrequently:true});
 /* hình vẽ trên khung 100x100 */
 const F=(p,col)=>{o.fillStyle=col;o.fill(new Path2D(p))},S=(p,col,w=3)=>{o.strokeStyle=col;o.lineWidth=w;o.lineCap='round';o.stroke(new Path2D(p))},
@@ -294,12 +297,12 @@ sand=sand.slice(-9000)}
 function setLy(t){const el=$('ly');crumble();el.textContent=t;el.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'})}
 function drift(dt){sand=sand.filter(p=>(p.age+=dt)<1);for(const p of sand){if(p.age>0){p.vx+=90*dt;p.vy+=70*dt;p.x+=(p.vx+Math.random()*50-25)*dt;p.y+=(p.vy+Math.random()*50-25)*dt}g.globalAlpha=1-Math.max(0,p.age);g.fillStyle=p.c;g.fillRect(p.x,p.y,1.8,1.8)}g.globalAlpha=1}
 function lyrics(){if(!lines.length||tapI>=0)return;let i=man;
-if(sync){const T=times(),now=au.currentTime+ +$('lead').value;i=-1;while(i+1<T.length&&T[i+1]<=now)i++}else i=man=Math.min(man,lines.length-1);
+if(sync){const T=times(),now=au.currentTime+ +early();i=-1;while(i+1<T.length&&T[i+1]<=now)i++}else i=man=Math.min(man,lines.length-1);
 const l=lines[i]||'♪',key=i+'|'+l;if(key!==shown){shown=key;setLy(l);$('nx').textContent=lines[i+1]||''}}
 /* chuyển câu bằng nút hoặc phím ← → */
 let man=0,sync=true,start=0;
 function showMode(){const b=$('mode'),tip=sync?'Lời đang chạy theo nhạc':'Lời chuyển bằng tay';b.textContent=sync?'🔗':'✋';b.title=tip;b.setAttribute('aria-label',tip);shown=null}
-$('mode').onclick=()=>{if(sync){const T=times();man=0;while(man+1<T.length&&T[man+1]<=au.currentTime+ +$('lead').value)man++}sync=!sync;start=0;showMode();save()};
+$('mode').onclick=()=>{if(sync){const T=times();man=0;while(man+1<T.length&&T[man+1]<=au.currentTime+ +early())man++}sync=!sync;start=0;showMode();save()};
 let rec=[];
 const has0=()=>au.src&&!au.paused,stamp=v=>{const cs=Math.round(v*100);return`[${String(cs/6000|0).padStart(2,'0')}:${((cs%6000)/100).toFixed(2).padStart(5,'0')}]`};
 function remember(){lf=$('name').value;try{localStorage['lrc:'+lf]=$('area').value}catch{}save()}
@@ -308,9 +311,9 @@ rec=[];sync=true;parse();showMode();save();$('nx').textContent='Đã lưu nhịp
 au.addEventListener('play',()=>{if(!sync&&au.currentTime<.5){man=-1;rec=[]}});
 function jump(step){if(!lines.length||tapI>=0)return;if(!sync){const old=man;man=Math.max(-1,Math.min(lines.length-1,man+step));
 if(step>0&&man!==old&&has0()){rec[man]=au.currentTime;if(man==lines.length-1&&lines.every((_,i)=>rec[i]!=null))keep()}return}const has=au.src&&au.duration,T=times();let i=man;
-if(has){i=-1;while(i+1<T.length&&T[i+1]<=au.currentTime+ +$('lead').value)i++}
+if(has){i=-1;while(i+1<T.length&&T[i+1]<=au.currentTime+ +early())i++}
 man=i=Math.max(0,Math.min(lines.length-1,i+step));
-if(has)au.currentTime=Math.max(0,T[i]-$('lead').value+.01);else{setLy(lines[i]);$('nx').textContent=lines[i+1]||''}}
+if(has)au.currentTime=Math.max(0,T[i]-early()+.01);else{setLy(lines[i]);$('nx').textContent=lines[i+1]||''}}
 $('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
 addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.code];if(k&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();jump(k)}});
 /* tự tìm lời có mốc giờ trên LRCLIB theo tên bài */
@@ -353,6 +356,23 @@ try{co={...co,...JSON.parse(localStorage['loichay-co']||'{}')}}catch{}
 function sizes(){const r=document.documentElement.style;r.setProperty('--ls',co.sL/100);r.setProperty('--ts',co.sT/100);zoom=co.sH/100;for(const k in co)$(k).value=co[k];try{localStorage['loichay-co']=JSON.stringify(co)}catch{}}
 for(const k in co)$(k).oninput=e=>{co[k]=+e.target.value;sizes()};
 $('rs').onclick=()=>{co={sL:100,sT:100,sH:100};sizes()};$('cfg').onclick=()=>dS.showModal();sizes();
+/* lệch lời riêng từng bài, âm lượng, tốc độ */
+let off=0,offFor=null,lock=null;
+const early=()=>+$('lead').value+off;
+function showOff(){$('off').value=off;$('offv').textContent=(off>0?'+':'')+off+'s'}
+function songOff(){const n=$('name').value;if(n===offFor)return;offFor=n;try{off=+localStorage['off:'+n]||0}catch{off=0}showOff()}
+$('off').oninput=e=>{off=+e.target.value;showOff();try{localStorage['off:'+$('name').value]=off}catch{}};
+function tune(){au.volume=$('vol').value/100;au.rate=+$('rate').value}
+$('vol').oninput=$('rate').onchange=tune;
+function left(){const d=au.duration,r=isFinite(d)?Math.max(0,d-au.currentTime):0;$('rest').textContent='-'+mm(r||0)}
+au.addEventListener('loadedmetadata',left);
+/* màn hình không tắt khi đang phát, điều khiển từ màn hình khóa */
+async function awake(){try{if(!au.paused&&!document.hidden&&(!lock||lock.released))lock=await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',awake);
+au.addEventListener('pause',()=>{lock?.release().catch(()=>{})});
+au.addEventListener('play',()=>{songOff();tune();awake();if('mediaSession' in navigator&&!ytOn){navigator.mediaSession.metadata=new MediaMetadata({title:$('name').value});
+for(const[a,f]of[['previoustrack',()=>skip(-1)],['nexttrack',()=>skip(1)],['play',()=>au.play()],['pause',()=>au.pause()]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}}});
+$('sp2').onclick=()=>skip(-1);$('sn2').onclick=()=>skip(1);
 /* điều khiển */
 function save(){try{localStorage.loichay=JSON.stringify({n:$('name').value,l:$('area').value,h:cur,f:$('font').value,x:$('fx').value,a:auto,m:sync,d:$('lead').value,lf,s:ascii})}catch{}}
 const setFont=()=>{$('ly').style.fontFamily=`'${$('font').value}',sans-serif`;save()};
@@ -403,7 +423,7 @@ $('sh').onclick=()=>{shuffle=!shuffle;$('sh').classList.toggle('on',shuffle)};$(
 const toggle=()=>{if(!au.src)return $('file').click();au.paused?au.play():au.pause()};$('play').onclick=toggle;
 au.onplay=()=>{$('play').textContent='⏸️'};au.onpause=()=>{$('play').textContent='▶️';document.body.classList.remove('hide')};
 const mm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
-au.ontimeupdate=()=>{$('time').textContent=mm(au.currentTime);$('seek').value=au.currentTime/au.duration*1000||0};
+au.ontimeupdate=()=>{$('time').textContent=mm(au.currentTime);$('seek').value=au.currentTime/au.duration*1000||0;left()};
 $('seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
 $('fx').onchange=save;$('asc').onclick=()=>{ascii=!ascii;$('asc').classList.toggle('on',ascii);save()};$('lead').onchange=save;$('spin').onclick=()=>{auto=!auto;$('spin').classList.toggle('on',auto);save()};$('name').oninput=save;$('font').onchange=setFont;
 $('bL').onclick=()=>dL.showModal();$('ok').onclick=()=>{const old=lines.join('\n'),was=$('area').value;parse();dL.close();save();if(lines.join('\n')!==old){lf='';man=sync?0:-1;rec=[];save()}};
