@@ -1,0 +1,95 @@
+name: Build IPA
+on: workflow_dispatch
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đóng gói IPA chưa ký
+        run: |
+          set -e
+          APP=Payload/MusicPlayer.app
+          mkdir -p $APP
+          cat > app.swift << 'SWIFT'
+          import UIKit
+          import WebKit
+          import AVFoundation
+
+          class Web: UIViewController, WKUIDelegate {
+            override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+            override func viewDidLoad() {
+              super.viewDidLoad()
+              view.backgroundColor = .black
+              let c = WKWebViewConfiguration()
+              c.allowsInlineMediaPlayback = true
+              c.mediaTypesRequiringUserActionForPlayback = []
+              let w = WKWebView(frame: view.bounds, configuration: c)
+              w.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+              w.isOpaque = false
+              w.backgroundColor = .black
+              w.uiDelegate = self
+              view.addSubview(w)
+              w.load(URLRequest(url: URL(string: "https://iamdarkv.github.io/music-player/")!))
+            }
+            func ask(_ text: String, _ actions: [UIAlertAction], _ field: Bool = false) -> UIAlertController {
+              let a = UIAlertController(title: nil, message: text, preferredStyle: .alert)
+              if field { a.addTextField() }
+              actions.forEach { a.addAction($0) }
+              present(a, animated: true)
+              return a
+            }
+            func webView(_ w: WKWebView, runJavaScriptAlertPanelWithMessage m: String, initiatedByFrame f: WKFrameInfo, completionHandler done: @escaping () -> Void) {
+              _ = ask(m, [UIAlertAction(title: "OK", style: .default) { _ in done() }])
+            }
+            func webView(_ w: WKWebView, runJavaScriptConfirmPanelWithMessage m: String, initiatedByFrame f: WKFrameInfo, completionHandler done: @escaping (Bool) -> Void) {
+              _ = ask(m, [UIAlertAction(title: "Hủy", style: .cancel) { _ in done(false) },
+                          UIAlertAction(title: "OK", style: .default) { _ in done(true) }])
+            }
+            func webView(_ w: WKWebView, runJavaScriptTextInputPanelWithPrompt m: String, defaultText: String?, initiatedByFrame f: WKFrameInfo, completionHandler done: @escaping (String?) -> Void) {
+              var box: UIAlertController?
+              box = ask(m, [UIAlertAction(title: "Hủy", style: .cancel) { _ in done(nil) },
+                            UIAlertAction(title: "OK", style: .default) { _ in done(box?.textFields?.first?.text) }], true)
+            }
+            func webView(_ w: WKWebView, createWebViewWith c: WKWebViewConfiguration, for n: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+              if let u = n.request.url { UIApplication.shared.open(u) }
+              return nil
+            }
+          }
+
+          @main class AppDelegate: UIResponder, UIApplicationDelegate {
+            var window: UIWindow?
+            func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+              try? AVAudioSession.sharedInstance().setCategory(.playback)
+              window = UIWindow(frame: UIScreen.main.bounds)
+              window?.rootViewController = Web()
+              window?.makeKeyAndVisible()
+              return true
+            }
+          }
+          SWIFT
+          xcrun -sdk iphoneos swiftc -target arm64-apple-ios15.0 -parse-as-library app.swift -o $APP/MusicPlayer
+          sips -z 120 120 icon-512.png --out $APP/Icon@2x.png
+          sips -z 180 180 icon-512.png --out $APP/Icon@3x.png
+          cat > $APP/Info.plist << 'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleExecutable</key><string>MusicPlayer</string>
+          <key>CFBundleIdentifier</key><string>io.github.iamdarkv.musicplayer</string>
+          <key>CFBundleName</key><string>MusicPlayer</string>
+          <key>CFBundleDisplayName</key><string>Music Player - DarkV</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleShortVersionString</key><string>1.0</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+          <key>MinimumOSVersion</key><string>15.0</string>
+          <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+          <key>UILaunchScreen</key><dict/>
+          <key>UIBackgroundModes</key><array><string>audio</string></array>
+          <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>Icon</string></array></dict></dict>
+          </dict></plist>
+          PLIST
+          zip -r MusicPlayer-DarkV.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicPlayer-DarkV-ipa
+          path: MusicPlayer-DarkV.ipa
