@@ -274,7 +274,11 @@ au.addEventListener('play',()=>{try{if(!an){const A=new AudioContext();an=A.crea
 let phase=0,flap=3.2,spinAmt=1,syaw=0,spitch=0;
 const glyphs=new Map();
 function glyph(ch,col){const key=ch+col;let m=glyphs.get(key);if(!m){if(glyphs.size>3000)glyphs.clear();m=document.createElement('canvas');m.width=m.height=32;const x=m.getContext('2d');x.font='700 26px monospace';x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;x.fillText(ch,16,17);glyphs.set(key,m)}return m}
-function draw(ms){if(ms-last<10){requestAnimationFrame(draw);return}const w=c.clientWidth,h=c.clientHeight,d=lite?1:Math.min(devicePixelRatio||1,1.25),t=ms/1000,tall=h>w,dt=Math.min(.05,(ms-last)/1000)||0;if($('perf').value=='auto'&&!lite&&ms-last<100){avg+=(ms-last-avg)*.03;if(avg>24&&ms>4000)setLite(true)}last=ms;
+/* giảm tải: tắt bớt hiệu ứng khi máy yếu */
+function setLite(v){lite=v;sand=[];sparks=[];avg=16;document.body.classList.toggle('lite',v)}
+try{$('perf').value=localStorage['loichay-muot']||'auto'}catch{}
+$('perf').onchange=()=>{const v=$('perf').value;try{localStorage['loichay-muot']=v}catch{}setLite(v=='low')};
+function draw(ms){if(ms-last<($('perf').value=='high'?10:30)){requestAnimationFrame(draw);return}const w=c.clientWidth,h=c.clientHeight,d=lite?1:Math.min(devicePixelRatio||1,1.25),t=ms/1000,tall=h>w,dt=Math.min(.05,(ms-last)/1000)||0;if($('perf').value=='auto'&&!lite&&ms-last<1000){avg+=(Math.min(ms-last,200)-avg)*.08;if(avg>45&&ms>3000)setLite(true)}last=ms;
 if(c.width!=(w*d|0)||c.height!=(h*d|0)){c.width=w*d;c.height=h*d}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);weather(w,h,t);
 const fly=cur=='Chú bướm';const K=kind(cur),fw=K=='flower';if(auto&&!drag&&K=='ball')yaw+=dt*.8;
 let bass=0;if(an&&!au.paused){an.getByteFrequencyData(freq);bass=(freq[1]+freq[2]+freq[3]+freq[4])/1020}const ease=r=>1-Math.exp(-dt*r),hit=bass*bass;beat+=(hit-beat)*ease(hit>beat?14:4);
@@ -508,7 +512,7 @@ $('full').onclick=()=>{dS.close();document.fullscreenElement?document.exitFullsc
 document.onfullscreenchange=()=>document.body.classList.toggle('hide',!!document.fullscreenElement);
 addEventListener('keydown',e=>{if(e.code=='Space'&&!/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName)){e.preventDefault();toggle()}});
 let st={};try{st=JSON.parse(localStorage.loichay||'{}')}catch{}
-if(st.n)$('name').value=st.n;if(st.l)$('area').value=st.l;if(st.f)$('font').value=st.f;lf=st.lf||'';if(st.s===false){ascii=false;$('asc').classList.remove('on')}if(st.d)$('lead').value=st.d;if(st.x)$('fx').value=st.x;if(st.a===false){auto=false;$('spin').classList.remove('on')}sync=st.m!==false;parse();showMode();setFont();pick(st.h||'Chú bướm');requestAnimationFrame(draw);
+if(st.n)$('name').value=st.n;if(st.l)$('area').value=st.l;if(st.f)$('font').value=st.f;lf=st.lf||'';if(st.s===false){ascii=false;$('asc').classList.remove('on')}if(st.d)$('lead').value=st.d;if(st.x)$('fx').value=st.x;if(st.a===false){auto=false;$('spin').classList.remove('on')}sync=st.m!==false;setLite($('perf').value=='low');parse();showMode();setFont();pick(st.h||'Chú bướm');requestAnimationFrame(draw);
 /* bài đặt sẵn: để bai.mp3 và loi.lrc cạnh index.html */
 if(location.protocol.startsWith('http'))(async()=>{try{const[a,l]=await Promise.all([fetch('bai.mp3',{method:'HEAD'}),fetch('loi.lrc')]);if(!a.ok||!l.ok)return;
 $('area').value=await l.text();au.src='bai.mp3';sync=true;man=0;lf='';parse();showMode();setLy('Bấm ▶️ để nghe');$('nx').textContent=''}catch{}})();
