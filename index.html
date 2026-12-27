@@ -29,11 +29,12 @@ body.neon #ly{animation:neon 1.6s ease-in-out infinite alternate}@keyframes neon
 @media(prefers-reduced-motion:reduce){body,#ly{animation:none!important}}
 /* điện thoại: nút xếp lưới 6 cột */
 @media(max-width:600px){
-#bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px}
-#time{order:-1;text-align:center}#seek{order:-1;grid-column:span 4;width:100%;min-width:0;margin:0}
+#bar{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:6px;padding:8px}
+#time{order:-1;text-align:center}#seek{order:-1;grid-column:span 18;width:100%;min-width:0;margin:0}
 #bar button,#bar label,#bar select{width:100%;min-width:0;height:38px;min-height:0;margin:0;padding:0 2px;font-size:14px;border-radius:12px}
 #bar button,#bar label{display:flex;align-items:center;justify-content:center;font-size:17px}
 #bar #fx{font-size:17px}
+#time{grid-column:span 3}#bar>button,#bar>label{grid-column:span 3}#bar>#file,#bar>label,#bar>#bY,#bar>#bL{order:-2;grid-column:span 7;gap:4px}
 #name{font-size:calc(17px*var(--ts,1));top:8px;left:12px;right:12px;width:calc(100% - 24px)}
 }
 #dS{width:min(420px,94vw)}.r{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0}.r select,.r input{width:55%;min-width:0}
@@ -44,14 +45,15 @@ body.neon #ly{animation:neon 1.6s ease-in-out infinite alternate}@keyframes neon
 <div id="text"><div id="ly">Chọn nhạc rồi dán lời nhé</div><div id="nx"></div></div></div>
 <div id="ytbox" hidden><div id="yt"></div></div>
 <div id="bar">
-<label class="f ic" title="Chọn nhạc và tệp lời" aria-label="Chọn nhạc và tệp lời">🎵<input id="file" type="file" accept="audio/*,video/mp4,.lrc,.txt,text/plain" multiple hidden></label>
-<button id="bY" class="ic" title="Thêm từ YouTube" aria-label="Thêm từ YouTube">📺</button><button id="play" class="ic" title="Phát / Dừng" aria-label="Phát / Dừng">▶️</button><span id="time">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua">
-<button id="prev" class="ic" title="Câu trước" aria-label="Câu trước">⏮️</button><button id="next" class="ic" title="Câu sau" aria-label="Câu sau">⏭️</button><button id="bL" class="ic" title="Lời bài hát" aria-label="Lời bài hát">📝</button><button id="bI" class="ic" title="Chọn hình" aria-label="Chọn hình">🖼️</button><button id="tap" class="ic" title="Canh nhịp" aria-label="Canh nhịp">⏱️</button><button id="bP" class="ic" title="Danh sách phát" aria-label="Danh sách phát">📃</button><button id="cfg" class="ic" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
+<label class="f ic" title="Chọn nhạc từ máy" aria-label="Chọn nhạc từ máy">🎵 <small>Nhạc</small><input id="file" type="file" multiple hidden></label><button id="bY" class="ic" title="Thêm từ YouTube" aria-label="Thêm từ YouTube">📺 <small>YouTube</small></button><button id="bL" class="ic" title="Lời bài hát" aria-label="Lời bài hát">📝 <small>Lời</small></button>
+
+<button id="play" class="ic" title="Phát / Dừng" aria-label="Phát / Dừng">▶️</button><span id="time">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua">
+<button id="prev" class="ic" title="Câu trước" aria-label="Câu trước">⏮️</button><button id="next" class="ic" title="Câu sau" aria-label="Câu sau">⏭️</button><button id="bI" class="ic" title="Chọn hình" aria-label="Chọn hình">🖼️</button><button id="tap" class="ic" title="Canh nhịp" aria-label="Canh nhịp">⏱️</button><button id="bP" class="ic" title="Danh sách phát" aria-label="Danh sách phát">📃</button><button id="cfg" class="ic" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
 
 
 
 </div>
-<dialog id="dL"><button class="x" title="Đóng" aria-label="Đóng" onclick="dL.close()">✖</button><p>Dán lời, mỗi câu một dòng. Lời dạng [00:12.50] sẽ khớp đúng giờ. Lời thường được chia theo độ dài bài, bấm “Canh nhịp” để khớp chuẩn.</p><textarea id="area" rows="12"></textarea><p><button id="ok" class="ic" title="Dùng lời này" aria-label="Dùng lời này">✅</button></p></dialog>
+<dialog id="dL"><button class="x" title="Đóng" aria-label="Đóng" onclick="dL.close()">✖</button><p>Dán lời, mỗi câu một dòng. Lời dạng [00:12.50] sẽ khớp đúng giờ. Lời thường được chia theo độ dài bài, bấm “Canh nhịp” để khớp chuẩn.</p><textarea id="area" rows="12"></textarea><p><button id="pickL">📄 Chọn tệp lời</button> <button id="ok" class="ic" title="Dùng lời này" aria-label="Dùng lời này">✅</button></p></dialog>
 <dialog id="dI"><button class="x" title="Đóng" aria-label="Đóng" onclick="dI.close()">✖</button><input id="q" placeholder="Tìm hình, ví dụ: sen"><div id="grid"></div></dialog>
 <dialog id="dE"><button class="x" title="Đóng" aria-label="Đóng" onclick="dE.close()">✖</button><p>Lời bài hát. Chọn kiểu tệp muốn tải.</p><textarea id="out" rows="10" readonly></textarea><p><button id="dlrc">💾 .lrc</button> <button id="dtxt">📄 .txt</button></p></dialog>
 <dialog id="dC"><button class="x" title="Đóng" aria-label="Đóng" onclick="dC.close()">✖</button><p>Mẫu màu</p><div id="themes"></div><p><label>Màu chữ <input type="color" id="cT"></label> &nbsp; <label>Màu nền <input type="color" id="cB"></label></p></dialog>
@@ -73,7 +75,7 @@ body.neon #ly{animation:neon 1.6s ease-in-out infinite alternate}@keyframes neon
 <p style="text-align:center"><a href="https://www.facebook.com/datkoii1506" target="_blank" rel="noopener" style="color:#5cc0ff">DarkV</a></p></dialog>
 <dialog id="dP"><button class="x" title="Đóng" aria-label="Đóng" onclick="dP.close()">✖</button><p><b>Danh sách phát</b></p>
 <p><button id="add">➕ Thêm bài</button> <button id="sp">⏮️ Bài trước</button> <button id="sn">⏭️ Bài sau</button> <button id="sh">🔀 Trộn bài</button> <button id="one">🔂 Lặp 1 bài</button></p><div id="pl"></div></dialog>
-<input id="lrc1" type="file" accept=".lrc,.txt,text/plain" hidden>
+<input id="lrc1" type="file" hidden>
 <dialog id="dY"><button class="x" title="Đóng" aria-label="Đóng" onclick="dY.close()">✖</button><p>Dán link YouTube, mỗi dòng một link.</p><textarea id="links" rows="5" placeholder="https://youtu.be/..."></textarea><p><button id="okY">➕ Thêm vào danh sách</button></p><p id="yerr"></p></dialog>
 <audio id="au"></audio>
 <script>
@@ -374,11 +376,12 @@ let old='';try{old=localStorage['lrc:'+n]||''}catch{}
 if(old){$('area').value=old;lf=n;sync=true;parse();showMode();save();return}
 if(fresh&&lines.length&&(!lf||lf==n)){lf=n;save();return}
 $('area').value='';parse();setLy('♪');$('nx').textContent='Đang tìm lời…';save();au.onloadedmetadata=()=>{au.onloadedmetadata=null;find(true)}}
-$('file').onchange=async e=>{const all=[...e.target.files],lyr=all.filter(isText),songs=all.filter(x=>!isText(x));e.target.value='';
-if(!songs.length){if(lyr[0])useText(await lyr[0].text());return}
+$('file').onchange=async e=>{const all=[...e.target.files],lyr=all.filter(isText),songs=all.filter(x=>!isText(x)&&(/^(audio|video)\//.test(x.type)||/\.(mp3|wav|m4a|aac|ogg|oga|opus|flac|mp4|webm)$/i.test(x.name)));e.target.value='';
+if(!songs.length){if(lyr[0])useText(await lyr[0].text());else if(all.length)alert('Tệp này không phải nhạc hoặc lời. Hãy chọn tệp mp3, wav, m4a, lrc hoặc txt.');return}
 const added=await Promise.all(songs.map(async f=>{const m=songs.length==1&&lyr.length==1?lyr[0]:lyr.find(l=>match(l.name,f.name));return{f,name:base(f.name),text:m?await m.text():null}}));
 const first=list.length;list.push(...added);if(at<0||au.paused)load(first,first==0);else showList()};
-$('lrc1').onchange=async e=>{const f=e.target.files[0],t=pickFor;e.target.value='';if(!f||!t)return;t.text=await f.text();if(list[at]===t){useText(t.text);lf=t.name;remember()}showList()};
+$('lrc1').onchange=async e=>{const f=e.target.files[0],t=pickFor;e.target.value='';if(!f)return;const x=await f.text();if(t)t.text=x;if(!t||list[at]===t){useText(x);lf=$('name').value;remember()}showList()};
+$('pickL').onclick=()=>{pickFor=list[at]||null;dL.close();$('lrc1').click()};
 /* YouTube: trình phát nhúng chính thức */
 function ytLoad(id){AU.pause();AU.removeAttribute('src');ytOn=true;ytId=id;ytMeta=false;ytState=-1;$('ytbox').hidden=false;
 if(ytReady){yp.loadVideoById(id);return}if(window.onYouTubeIframeAPIReady)return;
